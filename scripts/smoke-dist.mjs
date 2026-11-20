@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
@@ -8,13 +9,22 @@ if (!assets.some((asset) => asset.endsWith('.js')) || !assets.some((asset) => as
   throw new Error('Production HTML must reference both JavaScript and CSS assets.');
 }
 for (const asset of assets) await access(resolve(dist, asset));
-await access(resolve(dist, 'francisco-soares-cv.pdf'));
+await assert.rejects(access(resolve(dist, 'francisco-soares-cv.pdf')), { code: 'ENOENT' });
 await access(resolve(dist, 'event-horizon.webp'));
 const source = (await Promise.all(['src/main.ts', 'src/views.ts'].map((path) => readFile(resolve(path), 'utf8')))).join('\n');
 for (const anchor of ['work', 'expertise', 'about', 'contact']) {
   if (!source.includes(`id="${anchor}"`)) throw new Error(`Missing internal anchor: #${anchor}`);
 }
-for (const destination of ['https://github.com/fsoaz', 'https://www.linkedin.com/in/francisco-soares-b89299427/']) {
-  if (!source.includes(destination)) throw new Error(`Missing external destination: ${destination}`);
+const bundle = (await Promise.all(assets.filter((asset) => asset.endsWith('.js'))
+  .map((asset) => readFile(resolve(dist, asset), 'utf8')))).join('\n');
+assert.ok(!bundle.includes('francisco-soares-cv.pdf'), 'Production bundle must omit the résumé download.');
+for (const destination of [
+  'https://github.com/fsoaz',
+  'https://www.linkedin.com/in/francisco-soares-b89299427/',
+  'https://github.com/fsoaz/enterprise-rag',
+  'https://github.com/fsoaz/ai-customer-support-copilot',
+  'https://github.com/fsoaz/ia-generativa-projeto-final',
+]) {
+  assert.ok(bundle.includes(`"${destination}"`), `Missing external destination: ${destination}`);
 }
-console.log('Production asset, résumé, anchor, and external destination smoke checks passed.');
+console.log('Production assets, résumé removal, navigation anchors, and external destinations verified.');

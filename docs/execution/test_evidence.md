@@ -1,6 +1,15 @@
 # Test evidence
 
-The results below were recorded during the implementation, redesign, and animation tasks. The documentation update reviewed them against the current source; it did not rerun application checks or inspect current production state.
+## Public project highlights and résumé removal
+
+- `npm run build` and `npm run smoke:dist` passed. The production output omits the résumé PDF and includes all three project URLs.
+- Chromium loaded the production build under `/home/` in English and Portuguese at 1440, 390, and 320px. All three cards opened with Enter and closed with Space, and Tab reached each visible GitHub link. The layouts had no horizontal overflow or runtime errors.
+- Desktop navigation reached Work, Expertise, About, and Contact. The target sections rendered at all three widths.
+- All three repository URLs returned HTTP 200 without authentication. The former résumé URL returned 404 on the local production preview and 200 on the existing GitHub Pages deployment. Verification on GitHub Pages is pending deployment of this build.
+
+## Earlier checks
+
+The following results record the implementation, redesign, animation, and documentation tasks.
 
 ## Build and source checks — passed
 
@@ -44,7 +53,7 @@ These were temporary browser scripts, not a committed automated suite. Frame cha
 - Short-height layouts, 200% text zoom, and readability beyond the sampled viewport sizes.
 - Firefox, Safari, and physical mobile devices.
 - Hidden-tab pause/resume, distinct from the completed offscreen test.
-- Actual résumé download and content review; following the GitHub/LinkedIn destinations. Local file/destination checks have passed, but those end-to-end actions were not recorded.
+- Following the profile links in the contact section.
 - Rapid language changes during texture/module loading and detailed graphics-resource profiling beyond the single-canvas check and source review.
 - Mobile loading with constrained bandwidth and CPU/GPU resources; font delivery costs and sustained animation performance.
 - Browser rendering of the latest build at the deployed Pages path.

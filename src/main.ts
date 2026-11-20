@@ -52,14 +52,6 @@ function render(): void {
   import('./scene').then(({ startScene }) => {
     if (!cancelled && host.isConnected) stopScene = startScene(host, toggle);
   }).catch(() => { /* The static backdrop remains available. */ });
-
-  document.querySelector('#all-projects')!.addEventListener('click', (event) => {
-    const button = event.currentTarget as HTMLButtonElement;
-    const expanded = button.getAttribute('aria-expanded') !== 'true';
-    button.setAttribute('aria-expanded', String(expanded));
-    document.querySelector<HTMLElement>('#more-projects')!.hidden = !expanded;
-    button.innerHTML = `${language === 'en' ? (expanded ? 'Show selected projects' : 'View all projects') : (expanded ? 'Mostrar destaques' : 'Ver todos os projetos')} <span aria-hidden="true">${expanded ? '−' : '↗'}</span>`;
-  });
 }
 
 render();
