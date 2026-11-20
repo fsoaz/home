@@ -5,7 +5,7 @@
 - `npm run build` and `npm run smoke:dist` passed. The production output omits the résumé PDF and includes all three project URLs.
 - Chromium loaded the production build under `/home/` in English and Portuguese at 1440, 390, and 320px. All three cards opened with Enter and closed with Space, and Tab reached each visible GitHub link. The layouts had no horizontal overflow or runtime errors.
 - Desktop navigation reached Work, Expertise, About, and Contact. The target sections rendered at all three widths.
-- All three repository URLs returned HTTP 200 without authentication. The former résumé URL returned 404 on the local production preview and 200 on the existing GitHub Pages deployment. Verification on GitHub Pages is pending deployment of this build.
+- All three repository URLs returned HTTP 200 without authentication. The former résumé URL returned HTTP 404 on the local production preview. The live GitHub Pages URL still returned HTTP 200 with `application/pdf` on November 20, 2026. Verification on GitHub Pages is pending deployment of this build.
 
 ## Earlier checks
 

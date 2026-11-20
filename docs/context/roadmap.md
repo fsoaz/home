@@ -4,7 +4,8 @@
 
 - Bilingual portfolio with guarded language persistence, metadata updates, and language-button focus restoration.
 - Mockup-based layout: cinematic background, copper headline, branded navigation, and responsive glass project cards.
-- Three featured projects with native expandable details and direct links to their public GitHub repositories.
+- Enterprise RAG, Support Copilot, and Entrelinhas highlights with expandable details and direct links to their public GitHub repositories.
+- Résumé button and PDF removed from the production build.
 - Expertise navigation, career history, skills, education, and email/profile contact controls.
 - Lazy-loaded black hole animation with flowing plasma, moving rim highlights, star shimmer, and eased mouse parallax.
 - Bilingual pause/resume, reduced-motion fallback, visibility-based scheduling, WebGL context recovery, and scene cleanup on language changes.
@@ -28,7 +29,7 @@ These results come from one-off checks. See [test evidence](../execution/test_ev
 
 ## Hosting follow-up
 
-A Pages workflow and an earlier verified deployment are recorded. The redesign and enhanced animation tasks did not deploy their changes; current production state has not been checked in this documentation update. After publishing, verify the compiled assets, backdrop, highlights, former résumé URL, and browser behavior at the actual Pages path.
+The live GitHub Pages site still served the résumé PDF on November 20, 2026. After the updated build deploys, verify the highlights and confirm the old PDF URL returns HTTP 404. See [hosting checks](../standards/testing.md#github-pages).
 
 ## Optional future work
 

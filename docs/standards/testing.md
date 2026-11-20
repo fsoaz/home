@@ -28,6 +28,10 @@ Use `npm run dev` for iteration or `npm run preview` after building to inspect p
 
 There is no committed browser automation framework. Previous one-off Chromium checks are evidence for the stated cases, not a repeatable CI suite or cross-browser certification. Performance changes require device/throttling measurements; a code-split bundle or frame cap alone is not a benchmark.
 
+## GitHub Pages
+
+After a deployment of the updated build, open the [live portfolio](https://fsoaz.github.io/home/) and confirm the backdrop loads and both languages show exactly three highlights linked to their public GitHub repositories. Request the [former résumé URL](https://fsoaz.github.io/home/francisco-soares-cv.pdf) and confirm it returns HTTP 404. Record the deployment and results in [test evidence](../execution/test_evidence.md).
+
 ## Documentation-only changes
 
 Review statements against the implementation, validate local Markdown links, and run `git diff --check`. An application rebuild is unnecessary. Keep historical evidence separate from current results, and do not promote a pending check to passed without performing it.

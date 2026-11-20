@@ -31,3 +31,10 @@
 - Consolidated completed browser evidence and remaining acceptance work; removed stale blanket claims that browser checks were still pending.
 - Distinguished the configured Pages workflow and historical deployment evidence from local-only redesign/animation work and unverified current production state.
 - Reviewed source/doc consistency, validated local Markdown links, and ran `git diff --check`. No application files changed and no application tests reran for this documentation-only task.
+
+## 2026-11-20 — Public project highlights and résumé removal
+
+- Removed the résumé button and PDF from the portfolio build and retained the About bio, skills, and career timeline.
+- Updated the bilingual highlights to feature Enterprise RAG, Support Copilot, and Entrelinhas. Added visible GitHub links and based the engineering notes on each repository's README.
+- Updated the build smoke check to verify the PDF is absent and the bundle includes the public project links. The build, smoke check, and bilingual Chromium checks passed. See [test evidence](test_evidence.md#public-project-highlights-and-résumé-removal).
+- Recorded the live PDF's HTTP 200 response and added post-deployment checks to [testing guidance](../standards/testing.md#github-pages).
