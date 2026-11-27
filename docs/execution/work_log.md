@@ -12,7 +12,7 @@
 ## 2026-11-11 — Mockup redesign
 
 - Rebuilt the presentation around the supplied “Engineering Beyond the Ordinary” mockup: branded navigation, oversized copper headline, cinematic backdrop, and responsive glass project cards.
-- Generated a clean decorative background with built-in imagegen and optimized it as a shared WebP asset. Retained HTML text and controls; recorded the prompt in [asset notes](../context/redesign-assets.md).
+- Generated a clean decorative background with built-in imagegen and optimized it as a shared WebP asset. Retained HTML text and controls; recorded the prompt in [archived asset notes](https://github.com/fsoaz/home/blob/edc501a/docs/context/redesign-assets.md).
 - Added three featured cards with native disclosures, an all-projects control for Support Copilot, and expertise navigation. Preserved bilingual content, résumé download, email reveal, and profile destinations.
 - Verified the desktop composition, sampled responsive widths, project/language/contact interactions, and lack of page errors in Chromium. Build, smoke checks, and whitespace checks passed.
 - Work was local; this task did not deploy.
@@ -38,3 +38,7 @@
 - Updated the bilingual highlights to feature Enterprise RAG, Support Copilot, and Entrelinhas. Added visible GitHub links and based the engineering notes on each repository's README.
 - Updated the build smoke check to verify the PDF is absent and the bundle includes the public project links. The build, smoke check, and bilingual Chromium checks passed. See [test evidence](test_evidence.md#public-project-highlights-and-résumé-removal).
 - Recorded the live PDF's HTTP 200 response and added post-deployment checks to [testing guidance](../standards/testing.md#github-pages).
+
+## 2026-11-26 — The Engineer release and location copy
+
+Published the bilingual technical portfolio with inline SVG diagrams, local fonts, and persistent interaction state during language changes. Captured before-and-after measurements and screenshots and committed a repeatable Chromium suite. The follow-up copy change displays Brazil or Brasil in the availability strip and profile. [Release evidence](test_evidence.md)

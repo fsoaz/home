@@ -1,5 +1,9 @@
 # Test evidence
 
+## Country-only location update
+
+The production build, distribution smoke check, and bilingual Chromium suite passed after the copy update. The generated JavaScript contained the revised English and Portuguese profile text and omitted the former city and time-zone label. Local documentation paths and whitespace checks passed.
+
 ## The Engineer — November 26, 2026
 
 Production build, distribution smoke test and Chromium acceptance suite passed under /home/. Automated axe scans returned zero violations for the configured WCAG A/AA tags at 320, 390, 768, 1024 and 1440 CSS pixels in English and Brazilian Portuguese. Tests covered 200% root text at 320px, direct fragment loads, keyboard skip and disclosure controls, revealed email focus, language persistence and reading position. This evidence covers Chromium and automated accessibility checks.
@@ -8,12 +12,14 @@ Three fresh-context cold loads per build on Chromium 159.0.8154.6, 1440 × 900, 
 
 [Original desktop](the-engineer/before/desktop.png) · [Original mobile](the-engineer/before/mobile.png) · [Redesigned desktop](the-engineer/after/desktop.png) · [Redesigned mobile](the-engineer/after/mobile.png)
 
+The redesign was also verified on GitHub Pages after publication. All four fragments loaded, English and Portuguese rendered, both font assets loaded, and the former résumé URL returned HTTP 404. [Deployment run](https://github.com/fsoaz/home/actions/runs/45923691984)
+
 ## Public project highlights and résumé removal
 
 - `npm run build` and `npm run smoke:dist` passed. The production output omits the résumé PDF and includes all three project URLs.
 - Chromium loaded the production build under `/home/` in English and Portuguese at 1440, 390, and 320px. All three cards opened with Enter and closed with Space, and Tab reached each visible GitHub link. The layouts had no horizontal overflow or runtime errors.
 - Desktop navigation reached Work, Expertise, About, and Contact. The target sections rendered at all three widths.
-- All three repository URLs returned HTTP 200 without authentication. The former résumé URL returned HTTP 404 on the local production preview. The live GitHub Pages URL still returned HTTP 200 with `application/pdf` on November 20, 2026. Verification on GitHub Pages is pending deployment of this build.
+- All three repository URLs returned HTTP 200 without authentication. The former résumé URL returned HTTP 404 on the local production preview. The live GitHub Pages URL still returned HTTP 200 with `application/pdf` on November 20, 2026. The subsequent redesign deployment returned HTTP 404 at that URL.
 
 ## Earlier checks
 
@@ -55,7 +61,7 @@ A full-page Chromium capture omitted some offscreen blurred cards. A separate vi
 
 These were temporary browser scripts, not a committed automated suite. Frame changes demonstrate motion; they do not measure sustained frame rate, GPU cost, or battery usage. The document-hidden scheduling path is implemented but was not separately exercised by these tests.
 
-## Remaining acceptance and profiling
+## Historical acceptance backlog for the WebGL version
 
 - Full keyboard flow, skip link, focus visibility, disclosure controls, animation control, and screen reader behavior.
 - Short-height layouts, 200% text zoom, and readability beyond the sampled viewport sizes.

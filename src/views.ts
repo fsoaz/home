@@ -15,7 +15,7 @@ export function hero(c: Copy): string {
     <div class="actions"><a class="primary" href="#work">${c.explore} ↗</a><a href="#about">${c.aboutMe} ↓</a></div></div>
     <figure class="drawing"><figcaption>Fig. 01 — ${c.figure} <span>ISO / 30°</span></figcaption>${systemDiagram(c)}
     <div class="legend">${c.figureFooter} <span>01—03</span></div></figure></section>
-    <div class="status"><div class="container"><span>${c.available}</span><span>${c.location} / UTC−03</span></div></div>`;
+    <div class="status"><div class="container"><span>${c.available}</span><span>${c.location}</span></div></div>`;
 }
 
 export function work(c: Copy, language: Language, expanded: Set<string>): string {

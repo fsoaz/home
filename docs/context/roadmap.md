@@ -1,3 +1,3 @@
 # Verification coverage
 
-The current delivery targets the bilingual static portfolio at the GitHub Pages project path. The [test procedure](../standards/testing.md) covers the build, responsive Chromium checks and live delivery. Physical mobile devices, Safari, Firefox and assistive-technology user testing provide additional coverage beyond the automated suite.
+The bilingual static portfolio is deployed at [the GitHub Pages project path](https://fsoaz.github.io/home/). The [test procedure](../standards/testing.md) covers the build, responsive Chromium checks and live delivery. Physical mobile devices, Safari, Firefox and assistive-technology user testing provide additional coverage beyond the automated suite.
