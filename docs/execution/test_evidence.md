@@ -1,5 +1,13 @@
 # Test evidence
 
+## The Engineer — November 26, 2026
+
+Production build, distribution smoke test and Chromium acceptance suite passed under /home/. Automated axe scans returned zero violations for the configured WCAG A/AA tags at 320, 390, 768, 1024 and 1440 CSS pixels in English and Brazilian Portuguese. Tests covered 200% root text at 320px, direct fragment loads, keyboard skip and disclosure controls, revealed email focus, language persistence and reading position. This evidence covers Chromium and automated accessibility checks.
+
+Three fresh-context cold loads per build on Chromium 159.0.8154.6, 1440 × 900, localhost, uncompressed HTTP, no network or CPU throttling. Median browser transfer went from 737,028 to 58,158 bytes, requests from 8 to 5, and median largest contentful paint from 408 to 112 ms. Timings are local samples.
+
+[Original desktop](the-engineer/before/desktop.png) · [Original mobile](the-engineer/before/mobile.png) · [Redesigned desktop](the-engineer/after/desktop.png) · [Redesigned mobile](the-engineer/after/mobile.png)
+
 ## Public project highlights and résumé removal
 
 - `npm run build` and `npm run smoke:dist` passed. The production output omits the résumé PDF and includes all three project URLs.

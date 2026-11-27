@@ -4,4 +4,4 @@ Use TypeScript for application behavior and CSS for layout and presentation. Kee
 
 Use the résumé or confirmed owner-provided information for career claims. Preserve evaluation context for metrics. Do not invent public project destinations or results.
 
-Dispose graphics resources and observers when replacing the scene. Avoid adding server infrastructure or external services without a concrete requirement.
+Keep assets local and preserve relative URLs for project Pages deployments.
