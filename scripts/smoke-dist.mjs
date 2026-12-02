@@ -22,8 +22,9 @@ for (const destination of [
   'https://github.com/fsoaz',
   'https://www.linkedin.com/in/francisco-soares-b89299427/',
   'https://github.com/fsoaz/enterprise-rag',
-  'https://github.com/fsoaz/ai-customer-support-copilot',
-  'https://github.com/fsoaz/ia-generativa-projeto-final',
+  'https://github.com/fsoaz/agentfirewall',
+  'https://github.com/fsoaz/proofpilot',
+  'https://agentfirewall-rose.vercel.app/',
 ]) {
   assert.ok(bundle.includes(`"${destination}"`), `Missing external destination: ${destination}`);
 }

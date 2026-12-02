@@ -1,5 +1,9 @@
 # Test evidence
 
+## Five-project selection
+
+The build, distribution smoke check and Chromium suite passed against the local production build. The smoke check verified the configured public repository and demo URLs in the bundle. Chromium checked the order of both project groups, the absence of links in the two private project cards, horizontal overflow and automated accessibility in English and Portuguese at 320, 390, 768, 1024 and 1440 px. Keyboard and language-switch checks exercised disclosures from both groups and preserved the reading position.
+
 ## Country-only location update
 
 The production build, distribution smoke check, and bilingual Chromium suite passed after the copy update. The generated JavaScript contained the revised English and Portuguese profile text and omitted the former city and time-zone label. Local documentation paths and whitespace checks passed.

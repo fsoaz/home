@@ -42,3 +42,7 @@
 ## 2026-11-26 — The Engineer release and location copy
 
 Published the bilingual technical portfolio with inline SVG diagrams, local fonts, and persistent interaction state during language changes. Captured before-and-after measurements and screenshots and committed a repeatable Chromium suite. The follow-up copy change displays Brazil or Brasil in the availability strip and profile. [Release evidence](test_evidence.md)
+
+## 2026-12-02 — Five-project selection
+
+Replaced Support Copilot and Entrelinhas with Agent Firewall and PIX Collector alongside Enterprise RAG. Added ProofPilot and LLM Evaluation Platform as compact entries with expandable diagrams. Updated both languages and the production checks. [Local verification results](test_evidence.md#five-project-selection)

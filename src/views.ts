@@ -20,11 +20,21 @@ export function hero(c: Copy): string {
 
 export function work(c: Copy, language: Language, expanded: Set<string>): string {
   const locale = language === 'en' ? 0 : 1;
-  return `<section id="work" class="section"><p class="label">01 / ${c.portfolio}</p><h2>${c.selected}</h2><div class="projects">
-    ${projects.map((p,i) => `<article id="project-${p.id}"><div class="diagram">${projectDiagram(c,i)}</div><div class="card">
-    <span class="caption">0${i+1} / ${p.type[locale]}</span><h3>${p.name}</h3><p>${p.desc[locale]}</p>
-    <div class="stack">${p.stack}</div><details data-project="${p.id}" ${expanded.has(p.id) ? 'open' : ''}><summary>${c.notes}</summary><p>${p.detail[locale]}</p></details>
-    <a class="repo" href="${p.url}" aria-label="${c.repo} — ${p.name}">${c.repo} ↗</a></div></article>`).join('')}</div></section>`;
+  function group(featured: boolean) {
+    return projects.filter(p => p.featured === featured).map((p, i) => {
+      const diagram = `<div class="diagram">${projectDiagram(p.flow[locale])}</div>`;
+      const notes = p.id === 'pix-collector' ? ['Case study', 'Estudo de caso'][locale] : c.notes;
+      return `<article id="project-${p.id}">${featured ? diagram : ''}<div class="card">
+        <span class="caption">${featured ? '0' + (i + 1) + ' / ' : ''}${p.type[locale]}</span><h3>${p.name}</h3><p>${p.desc[locale]}</p>
+        <div class="stack">${p.stack}</div><details data-project="${p.id}" ${expanded.has(p.id) ? 'open' : ''}><summary>${notes}</summary>
+        <p>${p.detail[locale]}</p>${featured ? '' : diagram}</details>
+        ${p.url ? `<a class="repo" href="${p.url}" aria-label="${c.repo} — ${p.name}">${c.repo} ↗</a>` : ''}
+        ${p.demo ? `<a class="repo" href="${p.demo}">${['Interactive demo','Demonstração interativa'][locale]} ↗</a>` : ''}</div></article>`;
+    }).join('');
+  }
+  return `<section id="work" class="section"><p class="label">01 / ${c.portfolio}</p><h2>${c.selected}</h2>
+    <div class="projects">${group(true)}</div><h2 class="additional-title">${['Additional engineering projects','Projetos complementares'][locale]}</h2>
+    <div class="projects additional">${group(false)}</div></section>`;
 }
 
 export function profile(c: Copy): string {

@@ -66,7 +66,9 @@ async function verify() {
     for (const width of [320,390,768,1024,1440]) {
       await page.setViewportSize({ width, height: 900 });
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Overflow at ${width} in ${language}`);
-      assert.equal(await page.locator('.project-body, .card').count(), 3);
+      assert.deepEqual(await page.locator('#work .projects:first-of-type h3').allTextContents(), ['Enterprise RAG', 'Agent Firewall', 'PIX Collector']);
+      assert.deepEqual(await page.locator('.additional h3').allTextContents(), ['ProofPilot', 'LLM Evaluation Platform']);
+      assert.equal(await page.locator('#project-pix-collector a, #project-llm-evaluation-platform a').count(), 0);
       const violations = (await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze()).violations;
       assert.deepEqual(violations.map(v => [v.id,v.nodes.map(n=>n.target)]), []);
     }
@@ -90,11 +92,11 @@ async function verify() {
   await page.keyboard.press('Enter');
   assert.equal(await page.locator(':focus').getAttribute('id'), 'main');
   const summaries = page.locator('summary');
-  for (const i of [0,1]) { await summaries.nth(i).focus(); await page.keyboard.press('Enter'); }
+  for (const i of [0,3]) { await summaries.nth(i).focus(); await page.keyboard.press('Enter'); }
   await page.locator('#reveal-email').focus();
   await page.keyboard.press('Enter');
   assert.match(await page.locator(':focus').getAttribute('href'), /^mailto:/);
-  await page.locator('#project-support-copilot').evaluate(el => el.scrollIntoView());
+  await page.locator('#project-agent-firewall').evaluate(el => el.scrollIntoView());
   const fragment = new URL(page.url()).hash;
   for (const lang of ['pt-BR','en','pt-BR']) {
     await toggle.evaluate(el => el.click());
@@ -103,7 +105,7 @@ async function verify() {
     assert.equal(await page.locator('details[open]').count(), 2);
     assert.equal(await page.locator('a[href^="mailto:"]').count(), 1);
     assert.equal(await page.locator(':focus').getAttribute('id'), 'language');
-    assert.ok(Math.abs(await page.locator('#project-support-copilot').evaluate(el=>el.getBoundingClientRect().top)) < 2);
+    assert.ok(Math.abs(await page.locator('#project-agent-firewall').evaluate(el=>el.getBoundingClientRect().top)) < 2);
   }
   await page.reload();
   assert.equal(await page.locator('html').getAttribute('lang'), 'pt-BR');

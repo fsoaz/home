@@ -13,16 +13,11 @@ export function systemDiagram(c: Copy): string {
 </svg>`;
 }
 
-/** Three distinct retrieval, fusion and request paths. Coordinates are node centers. */
-export function projectDiagram(c: Copy, index: number): string {
-  const layouts = [
-    { nodes: [[40,55],[142,26],[142,84],[244,55]], path: 'M76 55H89V26H106 M89 55V84H106 M178 26H191V55H208 M178 84H191V55' },
-    { nodes: [[42,26],[42,84],[146,55],[246,55]], path: 'M78 26H92V55H110 M78 84H92V55 M182 55H210' },
-    { nodes: [[42,27],[147,27],[147,83],[246,83]], path: 'M78 27H111 M147 40V70 M183 83H210' }
-  ];
-  const { nodes, path } = layouts[index];
-  return `<svg viewBox="0 0 290 110" role="img" aria-label="${c.diagrams[index]}">
+export function projectDiagram(labels: string[]): string {
+  const nodes = [[42,27],[147,27],[147,83],[246,83]];
+  const path = 'M78 27H111 M147 40V70 M183 83H210';
+  return `<svg viewBox="0 0 290 110" role="img" aria-label="${labels.join(' → ')}">
     <path d="${path}" class="wire"/>
-    ${nodes.map(([x,y],i) => `<g class="node ${i === 3 ? 'terminal' : ''}"><rect x="${x-36}" y="${y-13}" width="72" height="26"/><text x="${x}" y="${y+4}">${c.flows[index][i]}</text></g>`).join('')}
+    ${nodes.map(([x,y],i) => `<g class="node ${i === 3 ? 'terminal' : ''}"><rect x="${x-36}" y="${y-13}" width="72" height="26"/><text x="${x}" y="${y+4}">${labels[i]}</text></g>`).join('')}
   </svg>`;
 }
