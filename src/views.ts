@@ -23,11 +23,14 @@ export function work(c: Copy, language: Language, expanded: Set<string>): string
   function group(featured: boolean) {
     return projects.filter(p => p.featured === featured).map((p, i) => {
       const diagram = `<div class="diagram">${projectDiagram(p.flow[locale])}</div>`;
-      const notes = p.id === 'pix-collector' ? ['Case study', 'Estudo de caso'][locale] : c.notes;
+      const notes = ['Case study', 'Estudo de caso'][locale];
+      const labels = locale === 0 ? ['Problem','Constraints','Engineering','Validation','Outcome'] : ['Problema','Restrições','Engenharia','Validação','Resultado'];
+      const sections = [p.problem, p.constraint, p.detail, p.validation, p.outcome];
+      const evidence = p.url ? `<a class="repo" href="${p.url}/blob/main/docs/execution/test_evidence.md">${['Validation evidence','Evidências de validação'][locale]} ↗</a>` : '';
       return `<article id="project-${p.id}">${featured ? diagram : ''}<div class="card">
         <span class="caption">${featured ? '0' + (i + 1) + ' / ' : ''}${p.type[locale]}</span><h3>${p.name}</h3><p>${p.desc[locale]}</p>
-        <div class="stack">${p.stack}</div><details data-project="${p.id}" ${expanded.has(p.id) ? 'open' : ''}><summary>${notes}</summary>
-        <p>${p.detail[locale]}</p>${featured ? '' : diagram}</details>
+        ${featured ? `<p><strong>${labels[3]}</strong> · ${p.validation[locale]}</p>` : ''}<div class="stack">${p.stack}</div><details data-project="${p.id}" ${expanded.has(p.id) ? 'open' : ''}><summary>${notes}</summary>
+        <dl>${sections.map((section, index) => `<dt>${labels[index]}</dt><dd>${section[locale]}</dd>`).join('')}</dl>${evidence}${featured ? '' : diagram}</details>
         ${p.url ? `<a class="repo" href="${p.url}" aria-label="${c.repo} — ${p.name}">${c.repo} ↗</a>` : ''}
         ${p.demo ? `<a class="repo" href="${p.demo}">${['Interactive demo','Demonstração interativa'][locale]} ↗</a>` : ''}</div></article>`;
     }).join('');
@@ -56,4 +59,9 @@ export function contact(c: Copy, revealed: boolean): string {
   return `<section id="contact" class="section"><p class="label">04 / ${c.contact}</p><h2>${c.end}</h2>
     <div class="actions"><span id="email-contact">${email(c,revealed)}</span><a href="https://github.com/fsoaz">GitHub ↗</a>
     <a href="https://www.linkedin.com/in/francisco-soares-b89299427/">LinkedIn ↗</a></div></section>`;
+}
+
+export function page(c: Copy, language: Language, expanded: Set<string>, emailRevealed: boolean): string {
+  return header(c, language) + '<main id="main" tabindex="-1">' + hero(c) + work(c, language, expanded) +
+    profile(c) + contact(c, emailRevealed) + `</main><footer class="container"><span>© ${new Date().getFullYear()} Francisco Soares</span><a href="#top">${c.top} ↑</a></footer>`;
 }

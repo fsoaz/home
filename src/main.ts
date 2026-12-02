@@ -1,6 +1,6 @@
 import './style.css';
 import { copy, type Language } from './content';
-import { header, hero, work, profile, contact, email } from './views';
+import { page, email } from './views';
 
 function readLanguage(): Language {
   try { return localStorage.getItem('language') === 'pt' ? 'pt' : 'en'; }
@@ -11,13 +11,12 @@ let language = readLanguage();
 let emailRevealed = false;
 const app = document.querySelector<HTMLDivElement>('#app')!;
 
-function render(expanded = new Set<string>()): void {
+function render(expanded = new Set<string>(), reuse = false): void {
   const c = copy[language];
   document.documentElement.lang = language === 'pt' ? 'pt-BR' : 'en';
   document.title = `Francisco Soares — ${c.title}`;
   document.querySelector('meta[name="description"]')!.setAttribute('content', c.intro);
-  app.innerHTML = header(c, language) + '<main id="main" tabindex="-1">' + hero(c) + work(c, language, expanded) +
-    profile(c) + contact(c, emailRevealed) + `</main><footer class="container"><span>© ${new Date().getFullYear()} Francisco Soares</span><a href="#top">${c.top} ↑</a></footer>`;
+  if (!reuse) app.innerHTML = page(c, language, expanded, emailRevealed);
 
   document.querySelector('#language')!.addEventListener('click', () => {
     const expanded = new Set(Array.from(app.querySelectorAll<HTMLDetailsElement>('details[open]'), d => d.dataset.project!));
@@ -39,7 +38,8 @@ function render(expanded = new Set<string>()): void {
     host.querySelector('a')!.focus();
   });
 }
-render();
+render(new Set(), language === "en" && !!app.firstElementChild);
+document.documentElement.removeAttribute("data-loading-pt");
 
 // The target is created by the initial client render, after HTML parsing.
 const initialTarget = document.getElementById(location.hash.slice(1));

@@ -60,6 +60,15 @@ async function verify() {
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('response', r => { if (r.status() >= 400 || !r.url().startsWith(url)) errors.push(r.url()); });
   await page.goto(url);
+  const staticPage = await browser.newPage({ javaScriptEnabled: false });
+  await staticPage.goto(url + '#work');
+  assert.equal(await staticPage.locator('details').count(), 5);
+  await staticPage.locator('summary').first().click();
+  assert.equal(await staticPage.locator('details[open] dd').count(), 5);
+  assert.equal(await staticPage.locator('#language').isVisible(), false);
+  assert.equal(await staticPage.locator('#reveal-email').isVisible(), false);
+  assert.ok(await staticPage.locator('#contact a').first().isVisible());
+  await staticPage.close();
   const toggle = page.locator('#language');
   for (const language of ['en','pt-BR']) {
     assert.equal(await page.locator('html').getAttribute('lang'), language);
@@ -68,7 +77,8 @@ async function verify() {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Overflow at ${width} in ${language}`);
       assert.deepEqual(await page.locator('#work .projects:first-of-type h3').allTextContents(), ['Enterprise RAG', 'Agent Firewall', 'PIX Collector']);
       assert.deepEqual(await page.locator('.additional h3').allTextContents(), ['ProofPilot', 'LLM Evaluation Platform']);
-      assert.equal(await page.locator('#project-pix-collector a, #project-llm-evaluation-platform a').count(), 0);
+      assert.equal(await page.locator('#project-pix-collector a').count(), 0);
+      assert.equal(await page.locator('#project-llm-evaluation-platform a[href="https://github.com/fsoaz/llm-observability"]').count(), 1);
       const violations = (await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze()).violations;
       assert.deepEqual(violations.map(v => [v.id,v.nodes.map(n=>n.target)]), []);
     }

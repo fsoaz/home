@@ -89,3 +89,9 @@ The redesign and animation tasks performed local verification and did not deploy
 ## Documentation update
 
 Reviewed README and documentation against application source, package scripts, asset files, and the Pages workflow. Validated local Markdown links and ran `git diff --check`. No application changes, application test reruns, or deployments were part of this update.
+
+## Bilingual case studies and static sharing previews
+
+Production build, distribution smoke check and Chromium acceptance suite passed. The suite checked English and Portuguese at widths from 320 to 1440 pixels, including accessibility, reading position and keyboard interactions. With scripting disabled, the English page exposed five native disclosures and public contact links. Static inspection confirmed five complete case studies, Person structured data, sharing tags, the favicon and a 1200 × 630 PNG.
+
+Uncompressed local cold loads increased from 59,720 to 85,790 bytes across five requests. Median LCP across three unthrottled Chromium runs was 144 ms before and 124 ms after. These local measurements do not establish production performance. Production URL checks await publication. PIX Collector staging validation remains pending.
