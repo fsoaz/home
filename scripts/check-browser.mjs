@@ -77,11 +77,26 @@ async function verify() {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Overflow at ${width} in ${language}`);
       assert.deepEqual(await page.locator('#work .projects:first-of-type h3').allTextContents(), ['Enterprise RAG', 'Agent Firewall', 'PIX Collector']);
       assert.deepEqual(await page.locator('.additional h3').allTextContents(), ['ProofPilot', 'LLM Evaluation Platform']);
-      assert.equal(await page.locator('#project-pix-collector a').count(), 0);
       assert.equal(await page.locator('#project-llm-evaluation-platform a[href="https://github.com/fsoaz/llm-observability"]').count(), 1);
       const violations = (await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze()).violations;
       assert.deepEqual(violations.map(v => [v.id,v.nodes.map(n=>n.target)]), []);
     }
+    const pix = page.locator('#project-pix-collector');
+    const pixUrl = 'https://github.com/fsoaz/pix-collector';
+    const repository = pix.getByRole('link', {
+      name: language === 'en' ? 'GitHub repository — PIX Collector' : 'Repositório no GitHub — PIX Collector',
+      exact: true,
+    });
+    assert.ok(await repository.isVisible());
+    assert.equal(await repository.getAttribute('href'), pixUrl);
+    const evidence = pix.getByRole('link', {
+      name: language === 'en' ? /Validation evidence/ : /Evidências de validação/,
+    });
+    assert.equal(await evidence.isVisible(), false);
+    await pix.locator('summary').click();
+    assert.ok(await evidence.isVisible());
+    assert.equal(await evidence.getAttribute('href'), pixUrl + '/blob/main/docs/execution/test_evidence.md');
+    await pix.locator('summary').click();
     await page.setViewportSize({ width: 320, height: 900 });
     await page.locator('html').evaluate(el => el.style.fontSize = '200%');
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), '200% text overflow');

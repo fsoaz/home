@@ -23,6 +23,7 @@ for (const destination of [
   'https://www.linkedin.com/in/francisco-soares-b89299427/',
   'https://github.com/fsoaz/enterprise-rag',
   'https://github.com/fsoaz/agentfirewall',
+  'https://github.com/fsoaz/pix-collector',
   'https://github.com/fsoaz/proofpilot',
   'https://agentfirewall-rose.vercel.app/',
 ]) {

@@ -31,6 +31,7 @@ export const projects = [
   },
   {
     id: 'pix-collector', featured: true, name: 'PIX Collector',
+    url: 'https://github.com/fsoaz/pix-collector',
     type: ['FINANCIAL BACKEND', 'BACKEND FINANCEIRO'], stack: 'FastAPI · PostgreSQL · Redis · Asaas',
     desc: ['Automates recurring PIX charges and payment reconciliation.', 'Automatiza cobranças PIX recorrentes e a conciliação de pagamentos.'],
     problem: ["Recurring charges need to be matched to incoming payment confirmations so that each customer account reflects the payment actually received.", "É preciso associar cobranças recorrentes às confirmações de pagamento para que a conta de cada cliente reflita o valor recebido."],
